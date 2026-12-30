@@ -27,7 +27,7 @@ W = 900
 EASE = "cubic-bezier(.2,.72,.18,1)"
 
 # ---------------------------------------------------------------- palette
-# Mirrors the portfolio (saudsatopay.netlify.app): ink, parchment, vermilion.
+# Mirrors the portfolio (saudsatopay.in): ink, parchment, vermilion.
 THEMES = {
     "dark": dict(bg="#100e0a", card="#17140d", fg="#f1e6cd", dim="#b5aa8c", mute="#867c64",
                  hair="#2b2618", hair2="#443c28", accent="#ff4e1f", gilt="#c9a15a", grain=.07),
@@ -296,7 +296,7 @@ def hero(theme):
                   f'a {r - 14} {r - 14} 0 1 1 -{2 * (r - 14)} 0"/>')
     d.css.append(f".seal{{transform-origin:{cx}px {cy}px;animation:spin 38s linear infinite}}"
                  f"@keyframes spin{{to{{transform:rotate(360deg)}}}}")
-    ring_txt = "NIRMAN 2026 · HACKATHON WINNER · FIRST PRIZE · "
+    ring_txt = "1ST AT IIT BOMBAY · WINNER, NIRMAN 2026 · "
     d.used.setdefault("caps", set()).update(ring_txt)
     circ = 2 * math.pi * (r - 14)
     d.add(f'<g class="fade" style="animation-delay:.6s">'
@@ -306,7 +306,7 @@ def hero(theme):
           f'<textPath href="#ring" textLength="{circ:.1f}" lengthAdjust="spacing">{escape(ring_txt)}</textPath>'
           f"</text></g>")
     d.text(cx, cy + 7, "No.1", "italb", 26, "accent", "middle")
-    d.text(cx, cy + 23, "₹75,000", "caps", 7.5, "dim", "middle", ls=1.2)
+    d.text(cx, cy + 23, "TWICE", "caps", 7.5, "dim", "middle", ls=1.2)
     d.add("</g>")
 
     d.rule(L, 426, R, "hair2", 1, cls="draw", style="animation-delay:.7s")
@@ -352,7 +352,7 @@ MANIFESTO = [
     ("III", "Vision where the signal dies.",
      "TFLite, MobileFaceNet and YOLOv8 running fully on-device — for sites with zero connectivity and no second chances."),
     ("IV", "Patches in the plumbing.",
-     "Memory-safety fixes merged into libheif and assimp — C/C++ that ships inside browsers, games and image pipelines."),
+     "Memory-safety fixes merged into libheif and assimp, C/C++ behind games and image tools. Google rewarded both."),
 ]
 
 
@@ -375,36 +375,46 @@ def manifesto(theme):
 
 
 WORKS = {
-    "trinetra": dict(n="01", name="trinetra", tag="INDUSTRIAL SAFETY · RISK ENGINE",
+    "sangam": dict(n="01", name="Sangam", tag="ACCOUNT INTELLIGENCE · 1ST PLACE",
+                   body="Merges five divisions' records into one view of each customer, ranks what they "
+                        "need next with reasons attached, and gives every lead one owner.",
+                   metric="₹1.25L", label="FIRST PRIZE", sub="IIT Bombay E-Summit '26",
+                   stack="Python · LightGBM · TreeSHAP · scikit-learn", award=True),
+    "crackwatch": dict(n="02", name="CrackWatch", tag="CIVIC INFRASTRUCTURE · WINNER",
+                       body="A government dashboard, a citizen app and a WhatsApp bot that find road "
+                            "damage in photos, fully offline, and forecast failures.",
+                       metric="₹75K", label="FIRST PRIZE", sub="NIRMAN 2026 · built in 48 hours",
+                       stack="Python · FastAPI · YOLOv8 · OpenCV · React", award=True),
+    "orca": dict(n="03", name="ORCA", tag="MARINE AI · SMART INDIA HACKATHON",
+                 body="Ten cooperating agents turn India's marine data into one safe, explainable call "
+                      "for fishers, in Marathi, Hindi or English. Official warnings override all.",
+                 metric="10", label="AGENTS", sub="SIH internal winner · 2nd at Vibeathon 2026",
+                 stack="Python · FastAPI · React · TypeScript · PWA"),
+    "compass": dict(n="04", name="BIS-COMPASS", tag="HYBRID RAG · 2ND PLACE",
+                    body="Plain English in, Indian Standards codes out. FAISS + BM25, rank fusion, "
+                         "cross-encoder rerank — and a whitelist guard so it can't invent a standard.",
+                    metric="100%", label="HIT@3", sub="0.93 MRR@5 · solo, 7 days",
+                    stack="FAISS · bge-m3 · BM25 · cross-encoder · FastAPI"),
+    "trinetra": dict(n="05", name="trinetra", tag="INDUSTRIAL SAFETY · RISK ENGINE",
                      body="Fuses gas sensors, hot-work permits and CCTV into one deterministic risk score. "
                           "LangGraph agents explain the call — they never make it.",
                      metric="~50µs", label="P50 DECISION", sub="100% recall · 240 unseen scenarios",
                      stack="Python · FastAPI · LangGraph · NetworkX · YOLOv8"),
-    "compass": dict(n="02", name="BIS-COMPASS", tag="HYBRID RAG · STANDARDS SEARCH",
-                    body="Plain English in, Indian Standards codes out. FAISS + BM25, rank fusion, "
-                         "cross-encoder rerank — and a whitelist guard so it can't invent a standard.",
-                    metric="100%", label="HIT@3", sub="0.93 MRR@5 · fully offline",
-                    stack="FAISS · bge-m3 · BM25 · cross-encoder · FastAPI"),
-    "faceid": dict(n="03", name="Offline Face ID", tag="EDGE VISION · NHAI HACKATHON",
+    "pehra": dict(n="06", name="Pehra", tag="FROST WARNINGS · AWS SERVERLESS",
+                  body="Corrects tonight's forecast by each field's own past error, then sends the farmer "
+                       "a Hindi voice note before sunset if the crop is at risk.",
+                  metric="10/11", label="FROSTS CAUGHT", sub="backtest · raw forecast: 2 of 11",
+                  stack="AWS CDK · Step Functions · Lambda · Polly"),
+    "skylight": dict(n="07", name="Skylight", tag="SMART TV · OPEN SOURCE",
+                     body="A home screen for Samsung Tizen TVs that holds its place: back when an app "
+                          "closes, on the Home button, and at power-on.",
+                     metric="0", label="ADS ON HOME", sub="no root · no Android box",
+                     stack="JavaScript · Tizen · zero frameworks"),
+    "faceid": dict(n="08", name="Offline Face ID", tag="EDGE VISION · NHAI HACKATHON",
                    body="Face recognition and liveness detection that runs entirely on the phone, "
                         "for remote sites with zero connectivity. Syncs when a signal returns.",
                    metric="98.3%", label="LFW ACCURACY", sub="~13 ms per inference, on-device",
                    stack="React Native · TFLite · MobileFaceNet"),
-    "crackwatch": dict(n="04", name="CrackWatch", tag="CIVIC INFRASTRUCTURE · WINNER",
-                       body="An AI command center that spots structural damage in imagery and triages it "
-                            "like an ops platform. Since rebuilt AI-native on the Lemma SDK.",
-                       metric="₹75K", label="FIRST PRIZE", sub="NIRMAN 2026 hackathon",
-                       stack="Vision AI · JavaScript · Lemma SDK", award=True),
-    "orca": dict(n="05", name="ORCA", tag="MARINE AI · SMART INDIA HACKATHON",
-                 body="Ten cooperating agents turn ocean data — chlorophyll, sea temperature, thermal "
-                      "fronts, sea state — into one safe, explainable call for fishers.",
-                 metric="10", label="AGENTS", sub="ISRO problem SIH26176",
-                 stack="TypeScript · FastAPI · multi-agent reasoning"),
-    "floodlight": dict(n="06", name="Floodlight", tag="URBAN FLOODS · MUSA CODEX 2026",
-                       body="A ward-level flood nervous system: every street warned, every drain "
-                            "diagnosed, with a ₹2k ESP32 level sensor feeding the live map.",
-                       metric="32", label="CITIES ON WATCH", sub="live storm feed · 35 tests green",
-                       stack="JavaScript · ESP32 · live weather"),
 }
 
 
@@ -453,11 +463,13 @@ def card(theme, key):
 
 UPSTREAM = [
     ("strukturag/libheif", "1840", "MERGED", "HEIF image decoder",
-     "Enforces security limits on icef unit allocation — no unbounded memory from a crafted HEIF file."),
+     "Enforces security limits on icef unit allocation — no unbounded memory from a crafted HEIF file. Rewarded by Google's Open Source Patch Rewards."),
     ("assimp/assimp", "6705", "MERGED", "3D asset importer",
-     "Validates B3D chunk sizes against the buffer and parent chunk — stops oversized allocations from malformed models."),
+     "Validates B3D chunk sizes against the buffer and parent chunk — stops oversized allocations from malformed models. Rewarded by Google's Open Source Patch Rewards."),
     ("AOMediaCodec/libavif", "3272", "IN REVIEW", "AV1 image format",
      "Adopts the __counted_by bounds-safety model on core data buffers, so overruns trap instead of leak."),
+    ("mozarkai/optics-framework", "921 · 923 · 924", "MERGED", "Test automation",
+     "Smoke-tests the built wheel on bare Linux in CI, fixes the MCP screenshot type, and names what setup installs."),
 ]
 
 
@@ -487,10 +499,13 @@ def upstream(theme, i):
     return d
 
 
-CIRCUIT = ["NIRMAN 2026 — Winner", "Smart India Hackathon 2026", "MUJ HackX 4.0", "SerpApi India Hackathon",
-           "MUSA CodeX 2026", "SBI Hackathon @ GFF", "NABARD Hackathon @ GFF", "SEBI TechSprint @ GFF",
-           "IDBI Innovate 2026", "Qwen Cloud Hackathon", "Slack Agent Builder", "FlowZint AI Hackathon",
-           "Gappy AI Hackathon", "NHAI Hackathon 2025", "Tech Sagar FinTech"]
+CIRCUIT = ["IIT Bombay E-Summit '26 — 1st", "NIRMAN 2026 — Winner", "Sigma Squad × BIS — 2nd", "Vibeathon 2026 — 2nd",
+           "Smart India Hackathon 2026", "Winter Hacks × AWS", "Graph Hacks × FalkorDB", "Speed Demon 2026",
+           "MUJ HackX 4.0", "SerpApi India Hackathon", "MUSA CodeX 2026", "SBI Hackathon @ GFF",
+           "NABARD Hackathon @ GFF", "SEBI TechSprint @ GFF", "IDBI Innovate 2026", "Qwen Cloud Hackathon",
+           "Slack Agent Builder", "FlowZint AI Hackathon", "Gappy AI Hackathon", "NHAI Hackathon 2025",
+           "Tech Sagar FinTech — Top 5"]
+WINS = 2  # the first entries are first-place finishes, set in vermilion
 
 
 def circuit(theme):
@@ -504,12 +519,12 @@ def circuit(theme):
     d.rule(0, 95.5, W, "hair2", 1)
     SEP = 22
     x, items = 0.0, []
-    for name in CIRCUIT:
-        first = name.startswith("NIRMAN")
+    for i, name in enumerate(CIRCUIT):
+        first = i < WINS
         items.append((x, name, first))
         x += FONTS["italb" if first else "ital"].width(name, 30) + SEP * 2 + 12
     loop = x
-    d.css.append(f".track{{animation:marquee 60s linear infinite}}"
+    d.css.append(f".track{{animation:marquee 84s linear infinite}}"
                  f"@keyframes marquee{{to{{transform:translateX(-{loop:.1f}px)}}}}")
     d.add('<g class="track">')
     for rep in (0, loop):
@@ -524,10 +539,10 @@ def circuit(theme):
 
 
 TOOLKIT = [
-    ("Intelligence", ["PyTorch", "TensorFlow Lite", "Hugging Face", "FAISS · BM25 · rerankers",
-                      "LangGraph agents", "OpenCV · YOLOv8", "Gemini · Groq · Whisper"]),
-    ("Systems", ["Python", "C / C++", "FastAPI", "Node.js · Express", "Supabase · Postgres",
-                 "Firebase", "GitHub Actions"]),
+    ("Intelligence", ["PyTorch · Hugging Face", "TensorFlow Lite", "LightGBM · TreeSHAP", "FAISS · BM25 · rerankers",
+                      "LangGraph agents", "OpenCV · YOLOv8", "Claude · GPT · Gemini"]),
+    ("Systems", ["Python", "C / C++ · Rust", "FastAPI", "Node.js · Express", "Postgres · Supabase",
+                 "AWS · Firebase", "GitHub Actions"]),
     ("Interface", ["TypeScript", "React · Next.js", "Tailwind CSS", "Framer Motion", "Three.js",
                    "React Native · Expo", "Flutter · Dart"]),
 ]
@@ -783,9 +798,9 @@ def build_static():
         save(f"pill-{slug}", lambda t, label=label: pill(t, label))
     sections = {
         "brief": ("I", [("The ", "ital", "fg"), ("brief", "disp", "fg")], "WHAT I BUILD, AND WHY"),
-        "works": ("II", [("Selected ", "ital", "fg"), ("works", "disp", "fg")], "SIX SYSTEMS · SHIPPED & MEASURED"),
-        "upstream": ("III", [("Up", "disp", "fg"), ("stream", "ital", "fg")], "SECURITY PATCHES IN C / C++"),
-        "circuit": ("IV", [("The ", "ital", "fg"), ("circuit", "disp", "fg")], "15 HACKATHONS · 2025 — 26"),
+        "works": ("II", [("Selected ", "ital", "fg"), ("works", "disp", "fg")], "EIGHT SYSTEMS · SHIPPED & MEASURED"),
+        "upstream": ("III", [("Up", "disp", "fg"), ("stream", "ital", "fg")], "MERGED PATCHES · 2 REWARDED BY GOOGLE"),
+        "circuit": ("IV", [("The ", "ital", "fg"), ("circuit", "disp", "fg")], "25+ HACKATHONS · 2025 — 26"),
         "toolkit": ("V", [("The ", "ital", "fg"), ("toolkit", "disp", "fg")], "WHAT'S ON THE BENCH"),
         "numbers": ("VI", [("By the ", "ital", "fg"), ("numbers", "disp", "fg")], "LIVE FROM THE GITHUB API"),
         "record": ("VII", [("On ", "ital", "fg"), ("record", "disp", "fg")], "THE YEAR IN COMMITS · PRESSED DAILY"),
